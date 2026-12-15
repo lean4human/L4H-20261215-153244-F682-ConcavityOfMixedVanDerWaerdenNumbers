@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$ k \\geq \\ell $",
+      "id": "lengths",
+      "lean_fragment": "∀ k l : ℕ, 2 ≤ l → l ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "least positive integer",
+      "id": "least",
+      "lean_fragment": "gardenForces404 k l n ∧ ∀ m : ℕ, gardenForces404 k l m → n ≤ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every (red-blue)-coloring",
+      "id": "coloring",
+      "lean_fragment": "0 < n ∧ ∀ c : ℕ → Bool",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$ [1,n] $",
+      "id": "interval",
+      "lean_fragment": "0 < a ∧ 0 < d ∧\n    ∀ i : ℕ, i < k → a + i * d ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$ k $-term red arithmetic progression",
+      "id": "red",
+      "lean_fragment": "gardenProgression404 c true k n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$ \\ell $-term blue arithmetic progression",
+      "id": "blue",
+      "lean_fragment": "gardenProgression404 c false l n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$ w(k,\\ell) \\geq w(k+1,\\ell-1) $",
+      "id": "comparison",
+      "lean_fragment": "gardenLeast404 k l u ∧ gardenLeast404 (k + 1) (l - 1) v ∧ v ≤ u",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5781acddd5df42f6edfa79dab3d139b18d962260",
+  "reading": {
+    "en": {
+      "contribution": "The comparison moves one term from the shorter target to the longer one. It asks whether balancing the two lengths can only increase the forcing threshold.",
+      "credit": "Bruce M. Landman is credited in the Open Problem Garden entry. The entry cites his book with Aaron Robertson and his survey with Abdollah Khodkar.",
+      "motivation": "A change in one target length is monotone. Moving both lengths in opposite directions makes that argument inconclusive.",
+      "statement": "For positive integers $k\\ge\\ell\\ge2$, let $w(k,\\ell)$ be the least positive $n$ for which every red-blue coloring of $[1,n]$ has a red arithmetic progression of length $k$ or a blue one of length $\\ell$. Is $w(k,\\ell)\\ge w(k+1,\\ell-1)$ always true?",
+      "title": "Concavity of mixed van der Waerden numbers"
+    },
+    "zh": {
+      "contribution": "把较短一方的一项移给较长一方，保持总长度不变。原题问长度较均衡时，保证出现所需数列的区间是否至少一样长。",
+      "credit": "Open Problem Garden 将本题归于 Bruce M. Landman，并引用他与 Aaron Robertson 的专著以及与 Abdollah Khodkar 的综述。",
+      "motivation": "只增大某一种颜色的目标长度，阈值不会变小。若同时缩短另一种颜色的目标长度，单独的单调性就不够用了。",
+      "statement": "对正整数 $k\\ge\\ell\\ge2$，令 $w(k,\\ell)$ 为最小的正整数 $n$，使得将 $[1,n]$ 任意红蓝二染色后，必有红色 $k$ 项等差数列或蓝色 $\\ell$ 项等差数列。是否总有 $w(k,\\ell)\\ge w(k+1,\\ell-1)$？",
+      "title": "混合范德瓦尔登数的凹性"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-153244-F682-ConcavityOfMixedVanDerWaerdenNumbers",
+  "review_scope": {
+    "boundary_cases": "The entry defines w for positive lengths. At blue length two the comparison uses a singleton on the right. At blue length one the right side is undefined in the stated domain. If empty progressions are allowed the right threshold becomes one and the omitted inequality is automatic.",
+    "correspondence": {
+      "conclusion": "The threshold u for the initial pair is at least the threshold v for the shifted pair.",
+      "correspondence": "The forcing predicate is imposed at the selected positive integer and compared to every other forcing integer. This characterizes the actual minimum, including at length one, without assigning a default when the set is empty.",
+      "definitions": "A positive start and step give term a plus i times d. The upper bound on each term puts the progression inside the interval. Its color is checked for every index below the length.",
+      "hypotheses": "Every coloring on the interval can be extended arbitrarily to the naturals. Only positive arguments at most the threshold are queried.",
+      "reviewer": "site-review-iZD0qqqmK4YXv_BZlikkYcyIRa2gd3ImvLLlwNQ2Ob8",
+      "scope": "All pairs for which both displayed thresholds are defined. The discussion contains publication dates only.",
+      "source_statement": "The conjecture compares the two mixed thresholds obtained by shifting one unit of length from blue to red."
+    },
+    "dependencies": "The target uses elementary arithmetic. It explicitly requires both least thresholds to exist, as also guaranteed by applying the ordinary van der Waerden theorem to the larger length.",
+    "domains": "Lengths, thresholds, start and step are natural numbers. Both starts and steps are positive. True denotes red and false blue.",
+    "nonvacuity": "For lengths two and two the threshold is three. With lengths three and one the threshold is also three. Coloring a shorter interval all red avoids both in the latter case.",
+    "preparer": "site-publication-5781acddd5df42f6edfa79dab3d139b18d962260",
+    "reviewer": "site-review-iZD0qqqmK4YXv_BZlikkYcyIRa2gd3ImvLLlwNQ2Ob8",
+    "source_sha256": "94c261a55cd976d4b758a991a05121b4f251d927651d6b88bd07ddc3a5e00787",
+    "target_digest": "f6cd7f1fdc7e23bae3a21f059156a44a9b44171d6aa74b42591715af9cdaf7b2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bruce M. Landman"
+    ],
+    "locator": "Open Problem Garden, node 404, definition and Conjecture",
+    "path": "README.md",
+    "prior_credit": "Bruce M. Landman is credited in the Open Problem Garden entry. The entry cites his book with Aaron Robertson and his survey with Abdollah Khodkar.",
+    "revision": "5781acddd5df42f6edfa79dab3d139b18d962260",
+    "sha256": "94c261a55cd976d4b758a991a05121b4f251d927651d6b88bd07ddc3a5e00787"
+  },
+  "source_digest": "94c261a55cd976d4b758a991a05121b4f251d927651d6b88bd07ddc3a5e00787",
+  "sources": {
+    "README.md": {
+      "sha256": "94c261a55cd976d4b758a991a05121b4f251d927651d6b88bd07ddc3a5e00787"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Basic\n\ndef gardenProgression404 (c : ℕ → Bool) (b : Bool) (k n : ℕ) : Prop :=\n  ∃ a d : ℕ, 0 < a ∧ 0 < d ∧\n    ∀ i : ℕ, i < k → a + i * d ≤ n ∧ c (a + i * d) = b\n\ndef gardenForces404 (k l n : ℕ) : Prop :=\n  0 < n ∧ ∀ c : ℕ → Bool,\n    gardenProgression404 c true k n ∨ gardenProgression404 c false l n\n\ndef gardenLeast404 (k l n : ℕ) : Prop :=\n  gardenForces404 k l n ∧ ∀ m : ℕ, gardenForces404 k l m → n ≤ m\n\ndef wishpool_target_prop : Prop :=\n  ∀ k l : ℕ, 2 ≤ l → l ≤ k →\n    ∃ u v : ℕ, gardenLeast404 k l u ∧ gardenLeast404 (k + 1) (l - 1) v ∧ v ≤ u\n",
+    "state": "preparing",
+    "target_digest": "f6cd7f1fdc7e23bae3a21f059156a44a9b44171d6aa74b42591715af9cdaf7b2"
+  },
+  "target_id": "proposition"
+}

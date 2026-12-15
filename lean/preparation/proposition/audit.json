@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equal lengths are allowed, as in the conjecture, and give the comparison with the diagonal numbers.",
+      "clause": "lengths",
+      "conclusion": "These are all pairs of the conjecture for which the definition gives both numbers.",
+      "definitions": "Lengths are natural numbers and count the terms of the progressions.",
+      "dependencies": "Uses only the order on natural numbers.",
+      "hypotheses": "The second length is at least two, so the shifted length stays positive.",
+      "nonvacuity": "The pair two and two is the first case, where both numbers are three.",
+      "quantifiers": "Universal over both lengths, with the first at least as large as the second.",
+      "scope_and_credit": "The omitted case has length zero on the right and is outside the definition given by the entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For length one in blue the least integer equals the red length, as a direct check shows.",
+      "clause": "least",
+      "conclusion": "The integer is exactly the mixed van der Waerden number of the entry.",
+      "definitions": "This is the definition of a least element, written without a default value.",
+      "dependencies": "Uses only comparison of natural numbers.",
+      "hypotheses": "The property is required of the candidate itself, so an undefined minimum cannot slip in.",
+      "nonvacuity": "The least integer is unique, and van der Waerden's theorem shows that it exists.",
+      "quantifiers": "The chosen integer has the property, and every integer with the property is at least as large.",
+      "scope_and_credit": "The entry says least positive integer, and positivity is part of the property.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The candidate integer must be positive, so the empty interval is excluded.",
+      "clause": "coloring",
+      "conclusion": "Every coloring of the interval extends to the natural numbers, so all colorings are covered.",
+      "definitions": "A coloring gives one of two values to each natural number, true standing for red and false for blue.",
+      "dependencies": "Uses Boolean functions on natural numbers.",
+      "hypotheses": "Only values on the interval matter, since progressions are confined to it.",
+      "nonvacuity": "The alternating coloring is an example with both colors in use.",
+      "quantifiers": "Universal over colorings for each candidate integer.",
+      "scope_and_credit": "The entry speaks of red and blue colorings, and the two values represent them in order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For length one the step is irrelevant and a single point of the interval suffices.",
+      "clause": "interval",
+      "conclusion": "The whole progression lies inside the interval, as the definition requires.",
+      "definitions": "The terms are the start plus a multiple of the step, and each term is at most the endpoint.",
+      "dependencies": "Uses natural number arithmetic only.",
+      "hypotheses": "Start and step are positive, so the terms are distinct members of the interval from one to the endpoint.",
+      "nonvacuity": "The numbers one and two form a progression of two terms inside the interval up to two.",
+      "quantifiers": "Existential over start and step, universal over the positions below the length.",
+      "scope_and_credit": "The entry uses the interval from one, and the target excludes zero as a start accordingly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Longer red progressions contain shorter ones, so the exact length loses nothing.",
+      "clause": "red",
+      "conclusion": "A red progression with the first length is one of the two outcomes of the definition.",
+      "definitions": "All terms of the progression must have the value true, which stands for red.",
+      "dependencies": "Uses the progression predicate defined just before.",
+      "hypotheses": "The length is the first argument, matched with red as in the entry.",
+      "nonvacuity": "The coloring that is red everywhere contains such a progression once the interval is long enough.",
+      "quantifiers": "Existential within the first alternative of the forcing property.",
+      "scope_and_credit": "The entry assigns the first length to red, and the order of arguments is kept.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one a single blue point is enough, which gives the boundary values on the right side.",
+      "clause": "blue",
+      "conclusion": "Either outcome is enough for the forcing property, as the words either and or in the entry say.",
+      "definitions": "All terms of the progression must have the value false, which stands for blue.",
+      "dependencies": "Uses the same progression predicate with the other color.",
+      "hypotheses": "The length is the second argument, matched with blue as in the entry.",
+      "nonvacuity": "The coloring that is blue everywhere contains such a progression once the interval is long enough.",
+      "quantifiers": "Existential within the second alternative of the forcing property.",
+      "scope_and_credit": "Exchanging the colors shows that the number is symmetric in its two lengths.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For lengths three and three the values are nine and seven, and the inequality holds.",
+      "clause": "comparison",
+      "conclusion": "The number for the shifted pair is at most the number for the original pair, as conjectured.",
+      "definitions": "The right side uses one more red term and one fewer blue term than the left side.",
+      "dependencies": "A proof must supply the finiteness of both numbers, which follows from van der Waerden's theorem in Mathlib.",
+      "hypotheses": "Natural subtraction is harmless because the second length is at least two.",
+      "nonvacuity": "Since both minima exist and are unique, the existential form is the plain inequality.",
+      "quantifiers": "Universal over the pairs, with the two numbers given as witnesses of the minimum property.",
+      "scope_and_credit": "The credit names Landman as author of the conjecture, in agreement with the entry.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a653b6ef5fe3fe00524d52d31ac349f61c453203f42e71113ab5becf22a14c47",
+  "repository": "lean4human/L4H-20261215-153244-F682-ConcavityOfMixedVanDerWaerdenNumbers",
+  "reviewer_operation": "site-review-iZD0qqqmK4YXv_BZlikkYcyIRa2gd3ImvLLlwNQ2Ob8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The entry gives one definition and one conjecture. The Lean target writes out the definition as the least positive integer with the forcing property and states the comparison for every pair of lengths with the shorter one at least two, which covers each case where both sides are defined.",
+  "source_digest": "94c261a55cd976d4b758a991a05121b4f251d927651d6b88bd07ddc3a5e00787",
+  "target_id": "proposition"
+}
