@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-153244-F682-ConcavityOfMixedVanDerWaerdenNumbers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "f6cd7f1fdc7e23bae3a21f059156a44a9b44171d6aa74b42591715af9cdaf7b2",
+      "source": {
+        "revision": "5781acddd5df42f6edfa79dab3d139b18d962260",
+        "path": "README.md",
+        "sha256": "94c261a55cd976d4b758a991a05121b4f251d927651d6b88bd07ddc3a5e00787",
+        "authors": [
+          "Bruce M. Landman"
+        ],
+        "locator": "Open Problem Garden, node 404, definition and Conjecture",
+        "prior_credit": "Bruce M. Landman is credited in the Open Problem Garden entry. The entry cites his book with Aaron Robertson and his survey with Abdollah Khodkar."
+      },
+      "reading": {
+        "en": {
+          "statement": "For positive integers $k\\ge\\ell\\ge2$, let $w(k,\\ell)$ be the least positive $n$ for which every red-blue coloring of $[1,n]$ has a red arithmetic progression of length $k$ or a blue one of length $\\ell$. Is $w(k,\\ell)\\ge w(k+1,\\ell-1)$ always true?",
+          "title": "Concavity of mixed van der Waerden numbers",
+          "value": "The comparison moves one term from the shorter target to the longer one. It asks whether balancing the two lengths can only increase the forcing threshold."
+        },
+        "zh": {
+          "statement": "对正整数 $k\\ge\\ell\\ge2$，令 $w(k,\\ell)$ 为最小的正整数 $n$，使得将 $[1,n]$ 任意红蓝二染色后，必有红色 $k$ 项等差数列或蓝色 $\\ell$ 项等差数列。是否总有 $w(k,\\ell)\\ge w(k+1,\\ell-1)$？",
+          "title": "混合范德瓦尔登数的凹性",
+          "value": "把较短一方的一项移给较长一方，保持总长度不变。原题问长度较均衡时，保证出现所需数列的区间是否至少一样长。"
+        }
+      }
+    }
+  }
 }
